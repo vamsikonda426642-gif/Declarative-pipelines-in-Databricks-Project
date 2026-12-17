@@ -362,9 +362,6 @@ This repository includes the pipeline definitions and sample input only; provisi
 - Unity Catalog governs data and access, while the event log supports operational troubleshooting.
 - ADF or Lakeflow Jobs can orchestrate external dependencies and schedule pipeline updates.
 
-### Interview-ready explanation
-
-In a healthcare claims solution, I would use Lakeflow pipelines to define a medallion architecture. ADF can land data from SQL Server and APIs into ADLS Gen2. Auto Loader incrementally ingests new files into Bronze; Silver applies business transformations and expectations and routes invalid data into quarantine. Gold materialized views calculate reporting metrics, which can be consumed by Power BI through Databricks SQL. Databricks automatically resolves dependencies and manages streaming state. For mutable records, I would use a sequenced CDC feed and AUTO CDC to implement SCD Type 1 or Type 2. I would also use Unity Catalog for governance, event logs and alerts for monitoring, and GitHub-based CI/CD for controlled deployments.
 
 ## 19. Official documentation
 
